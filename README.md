@@ -21,6 +21,7 @@ A GUI shop for Paper, Purpur, and Folia. Players buy and sell items for Vault mo
 - PlaceholderAPI placeholders for current prices and price changes
 - Per category and per item permissions
 - Folia safe
+- Anonymous usage stats through bStats (server owners can turn them off in `plugins/bStats/config.yml`)
 
 ## Requirements
 

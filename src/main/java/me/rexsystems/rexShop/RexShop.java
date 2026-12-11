@@ -12,6 +12,7 @@ import me.rexsystems.rexShop.price.Market;
 import me.rexsystems.rexShop.price.MarketStore;
 import me.rexsystems.rexShop.shop.ShopService;
 import me.rexsystems.rexShop.util.SchedulerUtils;
+import org.bstats.bukkit.Metrics;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.command.TabCompleter;
@@ -20,6 +21,8 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.io.File;
 
 public final class RexShop extends JavaPlugin {
+
+    private static final int BSTATS_PLUGIN_ID = 36011;
 
     private ConfigManager configManager;
     private Market market;
@@ -49,6 +52,8 @@ public final class RexShop extends JavaPlugin {
         }
 
         scheduleSaves();
+
+        new Metrics(this, BSTATS_PLUGIN_ID);
 
         // Vault economies often register late, so check once the server has finished starting.
         SchedulerUtils.runSyncLater(this, () -> {
