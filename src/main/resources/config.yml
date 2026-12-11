@@ -1,0 +1,195 @@
+config-version: 1
+
+settings:
+  enabled: true
+  # short = 1.5K / 2.3M, full = 1,500 / 2,300,000
+  number-format: full
+  # How money looks in messages. {amount} is the formatted number.
+  currency-format: "${amount}"
+  # Most items in one trade. 2304 is a full inventory of 64-stacks.
+  max-per-transaction: 2304
+
+selling:
+  # Only sell items that match a fresh item exactly. Renamed, enchanted, damaged or filled items
+  # (like a shulker box with things inside) are skipped, so nobody sells something valuable by mistake.
+  only-plain-items: true
+  # /sell all lists every item it sold, not only the total.
+  sell-all-details: true
+
+# Prices move with trading. Every item bought raises the price a little, every item sold lowers it,
+# and over time prices drift back to the base price set in shop.yml.
+# Items can turn this off with "dynamic: false" in shop.yml or override any value below.
+dynamic-pricing:
+  enabled: true
+  # Price change per item traded, in percent. 0.05 means 64 items bought raise the price 3.2%.
+  percent-per-item: 0.05
+  # The price never falls below base x min-multiplier or climbs above base x max-multiplier.
+  min-multiplier: 0.5
+  max-multiplier: 2.0
+  # Minutes for half of a change to wear off. 0 = prices never recover by themselves.
+  recovery-half-life-minutes: 60
+  # How often prices.yml is written. It is also written when the server stops.
+  save-interval-minutes: 5
+  # Shown as {trend} in lore and messages. {percent} is how far the price is from base.
+  trend-up: "<red>▲ {percent}%"
+  trend-down: "<green>▼ {percent}%"
+  trend-stable: "<gray>■ base price"
+
+logging:
+  # Write every trade to plugins/RexShop/logs/<date>.log
+  enabled: true
+  # Also print every trade in the console.
+  console: false
+
+menus:
+  main:
+    title: "<dark_gray>Shop"
+    rows: 3
+    filler: BLACK_STAINED_GLASS_PANE
+    # Shown under a category the player has no permission for.
+    locked-lore:
+      - ""
+      - "<red>You can't open this category."
+    close:
+      slot: 22
+      material: BARRIER
+      name: "<red>Close"
+  category:
+    filler: BLACK_STAINED_GLASS_PANE
+    # Buttons sit in the last row. column is 0 (left) to 8 (right).
+    previous:
+      column: 0
+      material: ARROW
+      name: "<yellow>Previous page"
+    back:
+      column: 4
+      material: OAK_DOOR
+      name: "<red>Back"
+    next:
+      column: 8
+      material: ARROW
+      name: "<yellow>Next page"
+    # Added under each item's own lore. Tokens: {buy} {sell} {buy_stack} {sell_stack} {base_buy} {base_sell} {stack} {trend}
+    lore-buy:
+      - "<gray>Buy: <green>{buy} <dark_gray>each"
+    lore-sell:
+      - "<gray>Sell: <gold>{sell} <dark_gray>each"
+    lore-actions-buy:
+      - ""
+      - "<yellow>Left click <gray>to choose an amount to buy"
+      - "<yellow>Shift + left click <gray>to buy {stack} for {buy_stack}"
+    lore-actions-sell:
+      - "<yellow>Right click <gray>to choose an amount to sell"
+      - "<yellow>Shift + right click <gray>to sell all you have"
+  quantity:
+    title-buy: "<dark_gray>Buy {item}"
+    title-sell: "<dark_gray>Sell {item}"
+    rows: 3
+    filler: GRAY_STAINED_GLASS_PANE
+    item-slot: 13
+    # Tokens: {amount} {total} {have} {max} and the category tokens
+    lore-buy:
+      - ""
+      - "<gray>Amount: <white>{amount}"
+      - "<gray>Price each: <green>{buy}"
+      - "<gray>Total: <green>{total}"
+      - "{trend}"
+    lore-sell:
+      - ""
+      - "<gray>Amount: <white>{amount}"
+      - "<gray>You have: <white>{have}"
+      - "<gray>Price each: <gold>{sell}"
+      - "<gray>Total: <gold>{total}"
+      - "{trend}"
+    amounts:
+      - {slot: 10, change: -64, material: RED_STAINED_GLASS_PANE, name: "<red>-64"}
+      - {slot: 11, change: -16, material: RED_STAINED_GLASS_PANE, name: "<red>-16"}
+      - {slot: 12, change: -1, material: RED_STAINED_GLASS_PANE, name: "<red>-1"}
+      - {slot: 14, change: 1, material: LIME_STAINED_GLASS_PANE, name: "<green>+1"}
+      - {slot: 15, change: 16, material: LIME_STAINED_GLASS_PANE, name: "<green>+16"}
+      - {slot: 16, change: 64, material: LIME_STAINED_GLASS_PANE, name: "<green>+64"}
+    confirm:
+      slot: 22
+      material: LIME_CONCRETE
+      name: "<green>Confirm"
+      lore:
+        - "<gray>{amount} x {item} for <white>{total}"
+    max:
+      slot: 26
+      material: HOPPER
+      name: "<yellow>Most I can"
+      lore:
+        - "<gray>Sets the amount to <white>{max}"
+    back:
+      slot: 18
+      material: OAK_DOOR
+      name: "<red>Back"
+
+# Use vanilla sound keys, for example entity.player.levelup
+sounds:
+  buy:
+    enabled: true
+    sound: entity.experience_orb.pickup
+    volume: 1.0
+    pitch: 1.2
+  sell:
+    enabled: true
+    sound: block.note_block.pling
+    volume: 1.0
+    pitch: 1.4
+  click:
+    enabled: true
+    sound: ui.button.click
+    volume: 0.6
+    pitch: 1.0
+  error:
+    enabled: true
+    sound: entity.villager.no
+    volume: 1.0
+    pitch: 1.0
+
+messages:
+  prefix: "<dark_gray>[<green>Shop</green>]</dark_gray> "
+  help-header: "<prefix><white>RexShop"
+  help:
+    - "<gray>/shop <dark_gray>- <gray>open the shop"
+    - "<gray>/shop <category> <dark_gray>- <gray>open one category"
+    - "<gray>/shop price [item] <dark_gray>- <gray>prices of an item, or what you hold"
+    - "<gray>/sell hand [amount] <dark_gray>- <gray>sell what you hold"
+    - "<gray>/sell all <dark_gray>- <gray>sell everything the shop buys"
+  help-admin:
+    - "<gray>/shop open <player> [category] <dark_gray>- <gray>open the shop for a player"
+    - "<gray>/shop resetprices [item|all] <dark_gray>- <gray>put prices back to base"
+    - "<gray>/shop reload <dark_gray>- <gray>reload config.yml and shop.yml"
+  no-permission: "<prefix><red>You don't have permission to do that."
+  players-only: "<prefix><red>Only a player can do that."
+  disabled: "<prefix><red>The shop is closed right now."
+  reload: "<prefix><green>RexShop reloaded with {categories} categories and {items} items."
+  economy-missing: "<prefix><red>No economy found. Install Vault and an economy plugin."
+  unknown-category: "<prefix><red>There is no shop category called <white>{input}<red>."
+  unknown-item: "<prefix><red>There is no shop item called <white>{input}<red>."
+  unknown-player: "<prefix><red>{player} is not online."
+  usage-open: "<prefix><gray>Use <white>/shop open <player> [category]<gray>."
+  usage-price: "<prefix><gray>Use <white>/shop price <item><gray>."
+  usage-sell: "<prefix><gray>Use <white>/sell hand [amount]</white> or <white>/sell all<gray>."
+  invalid-amount: "<prefix><red>{input} is not a valid amount."
+  opened-for: "<prefix><gray>Opened the shop for <white>{player}<gray>."
+  category-locked: "<prefix><red>You can't open {category}<red>."
+  item-locked: "<prefix><red>You can't trade {item}."
+  not-buyable: "<prefix><red>{item} can't be bought here."
+  not-sellable: "<prefix><red>{item} can't be sold here."
+  not-enough-money: "<prefix><red>You need {cost} for {amount} x {item}."
+  no-space: "<prefix><red>You only have room for {space} x {item}."
+  none-to-sell: "<prefix><red>You don't have any {item} to sell."
+  hand-empty: "<prefix><red>Hold the item you want to sell."
+  hand-not-sellable: "<prefix><red>The shop doesn't buy {item}."
+  sell-all-none: "<prefix><red>You have nothing the shop buys."
+  buy-failed: "<prefix><red>The payment for {item} didn't go through. Nothing was taken."
+  sell-failed: "<prefix><red>The payment for {item} didn't go through. Your items were given back."
+  bought: "<prefix><gray>You bought <white>{amount} x {item}</white> for <green>{total}<gray>."
+  sold: "<prefix><gray>You sold <white>{amount} x {item}</white> for <gold>{total}<gray>."
+  sold-all: "<prefix><gray>You sold <white>{items}</white> items for <gold>{total}<gray>."
+  sold-all-line: "<dark_gray> - <white>{amount} x {item}<gray>: <gold>{total}"
+  price: "<prefix><white>{item}<gray>: buy <green>{buy}<gray>, sell <gold>{sell} {trend}"
+  prices-reset: "<prefix><gray>{item} is back to its base price."
+  prices-reset-all: "<prefix><gray>Reset {count} item price(s) to base."
