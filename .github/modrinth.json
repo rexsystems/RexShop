@@ -1,0 +1,10 @@
+{
+  "title": "RexShop",
+  "slug": "rexshop",
+  "summary": "GUI shop for Paper, Purpur and Folia. Buy and sell for Vault money from categories you set up, /sell hand and /sell all, and optional dynamic prices.",
+  "categories": [
+    "economy",
+    "utility"
+  ],
+  "min_game_version": "1.21"
+}
