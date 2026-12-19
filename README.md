@@ -1,3 +1,7 @@
+<p align="center">
+  <img src=".github/icon.png" alt="RexShop logo" width="128">
+</p>
+
 # RexShop
 
 A GUI shop for Paper, Purpur, and Folia. Players buy and sell items for Vault money from categories you set up in `shop.yml`, sell straight from their inventory with `/sell hand` and `/sell all`, and prices can move with supply and demand.
