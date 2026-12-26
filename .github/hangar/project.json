@@ -1,0 +1,27 @@
+{
+  "name": "RexShop",
+  "repo": "rexsystems/RexShop",
+  "description": "GUI shop with categories, Vault prices, sell commands and optional dynamic prices",
+  "category": "economy",
+  "keywords": [
+    "shop",
+    "gui",
+    "economy",
+    "vault",
+    "sell"
+  ],
+  "tags": [
+    "SUPPORTS_FOLIA"
+  ],
+  "files": [
+    {
+      "glob": "target/*.jar",
+      "platforms": [
+        "PAPER"
+      ]
+    }
+  ],
+  "min_versions": {
+    "PAPER": "1.21"
+  }
+}
